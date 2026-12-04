@@ -1,4 +1,4 @@
--- ASCOLP schema for Naijabase (run this in the Naijabase SQL editor).
+-- ASCOLP schema for Supabase (run this in the Supabase SQL editor).
 -- snake_case throughout since this is queried over a REST API rather than
 -- a Prisma-managed connection.
 

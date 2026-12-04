@@ -2,8 +2,8 @@ import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 import { db } from "../lib/db";
 
-// The Naijabase client has no OR-filter, so "match either column" is done as
-// two separate ilike queries merged and de-duplicated by key.
+// The db() wrapper doesn't expose Supabase's .or(), so "match either column"
+// is done as two separate ilike queries merged and de-duplicated by key.
 function mergeByKey(key, ...lists) {
   const seen = new Map();
   for (const list of lists) {

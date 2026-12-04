@@ -99,6 +99,14 @@ create table articles (
 create index articles_published_published_at_idx on articles(published, published_at);
 create index articles_type_idx on articles(type);
 
+-- Team-member submissions: who submitted it, so the admin review queue can
+-- show "submitted by" and a team member can be shown only their own drafts.
+-- `published` stays false until an admin reviews and publishes it.
+alter table articles
+  add column if not exists submitted_by_team_member_id uuid references team_members(id) on delete set null;
+
+create index if not exists articles_submitted_by_idx on articles(submitted_by_team_member_id);
+
 create table contact_messages (
   id uuid primary key default gen_random_uuid(),
   name text not null,

@@ -5,7 +5,8 @@ async function handleLogout() {
   window.location.href = "/admin/login";
 }
 
-export default function AdminLayout({ title, children }) {
+export default function AdminLayout({ title, children, role }) {
+  const isAdmin = role !== "TEAM_MEMBER";
   return (
     <div style={{ minHeight: "100vh", background: "#f5f5f5", fontFamily: "sans-serif" }}>
       <Head>
@@ -17,18 +18,26 @@ export default function AdminLayout({ title, children }) {
           <a href="/admin" style={{ color: "#ccc" }}>
             Dashboard
           </a>
-          <a href="/admin/team" style={{ color: "#ccc" }}>
-            Team
-          </a>
-          <a href="/admin/alumni" style={{ color: "#ccc" }}>
-            Alumni
-          </a>
-          <a href="/admin/articles" style={{ color: "#ccc" }}>
-            Thought Leadership
-          </a>
-          <a href="/admin/messages" style={{ color: "#ccc" }}>
-            Messages
-          </a>
+          {isAdmin ? (
+            <>
+              <a href="/admin/team" style={{ color: "#ccc" }}>
+                Team
+              </a>
+              <a href="/admin/alumni" style={{ color: "#ccc" }}>
+                Alumni
+              </a>
+              <a href="/admin/articles" style={{ color: "#ccc" }}>
+                Thought Leadership
+              </a>
+              <a href="/admin/messages" style={{ color: "#ccc" }}>
+                Messages
+              </a>
+            </>
+          ) : (
+            <a href="/admin/submit" style={{ color: "#ccc" }}>
+              Submit an Article
+            </a>
+          )}
         </div>
         <button
           onClick={handleLogout}

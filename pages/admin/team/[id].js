@@ -21,7 +21,7 @@ export async function getServerSideProps({ req, params }) {
 
 export default function EditTeamMember({ member, isAdmin }) {
   return (
-    <AdminLayout title={`Edit: ${member.name}`}>
+    <AdminLayout title={`Edit: ${member.name}`} role={isAdmin ? "ADMIN" : "TEAM_MEMBER"}>
       <TeamMemberForm isAdmin={isAdmin} member={member} />
     </AdminLayout>
   );

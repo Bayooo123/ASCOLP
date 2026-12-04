@@ -259,6 +259,21 @@ export default function TeamMemberForm({ member, isAdmin, isNew }) {
         </div>
       ) : null}
 
+      {!isNew && !isAdmin ? (
+        <div style={{ background: "#fff", padding: "24px", borderRadius: "8px", maxWidth: "640px", marginTop: "24px" }}>
+          <h3 style={{ marginBottom: "8px" }}>Thought Leadership</h3>
+          <p style={{ fontSize: "14px", color: "#666", marginBottom: "16px" }}>
+            Submit an article, case note, or publication for the admin to review and publish on the site.
+          </p>
+          <a
+            href="/admin/submit"
+            style={{ display: "inline-block", background: "#333", color: "#fff", padding: "10px 20px", borderRadius: "4px", textDecoration: "none" }}
+          >
+            Go to My Submissions
+          </a>
+        </div>
+      ) : null}
+
       {!isNew && isAdmin ? (
         <div style={{ background: "#fff", padding: "24px", borderRadius: "8px", maxWidth: "640px", marginTop: "24px" }}>
           <h3 style={{ marginBottom: "8px" }}>Login Access</h3>

@@ -25,7 +25,7 @@ function slugify(text) {
     .replace(/(^-|-$)/g, "");
 }
 
-export default function ArticleForm({ article, isNew }) {
+export default function ArticleForm({ article, isNew, isAdmin = true, redirectTo }) {
   const [form, setForm] = useState({ ...EMPTY, ...article });
   const [slugTouched, setSlugTouched] = useState(!isNew);
   const [saving, setSaving] = useState(false);
@@ -73,7 +73,7 @@ export default function ArticleForm({ article, isNew }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Save failed");
-      window.location.href = "/admin/articles";
+      window.location.href = redirectTo || (isAdmin ? "/admin/articles" : "/admin/submit");
     } catch (err) {
       setError(err.message);
       setSaving(false);
@@ -155,21 +155,30 @@ export default function ArticleForm({ article, isNew }) {
         <input style={inputStyle} value={form.externalUrl || ""} onChange={(e) => set("externalUrl", e.target.value)} />
       </label>
 
-      <label style={labelStyle}>
-        <span style={labelTextStyle}>Author</span>
-        <input style={inputStyle} value={form.author || ""} onChange={(e) => set("author", e.target.value)} />
-      </label>
+      {isAdmin ? (
+        <>
+          <label style={labelStyle}>
+            <span style={labelTextStyle}>Author</span>
+            <input style={inputStyle} value={form.author || ""} onChange={(e) => set("author", e.target.value)} />
+          </label>
 
-      <label style={labelStyle}>
-        <input type="checkbox" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} /> Published (visible on the site)
-      </label>
+          <label style={labelStyle}>
+            <input type="checkbox" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} /> Published (visible on the
+            site)
+          </label>
+        </>
+      ) : (
+        <p style={{ fontSize: "13.5px", color: "#666", marginBottom: "16px" }}>
+          This will be sent to the admin for review before it appears on the site.
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={saving}
         style={{ background: "#7a1f2b", color: "#fff", border: "none", padding: "12px 24px", borderRadius: "4px", cursor: "pointer" }}
       >
-        {saving ? "Saving…" : "Save"}
+        {saving ? "Saving…" : isAdmin ? "Save" : "Submit for Review"}
       </button>
     </form>
   );
